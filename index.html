@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>صَقْل — Saql · Professional Prompt Crafting</title>
+<meta name="description" content="Saql turns any idea into a professional prompt through smart questions — across every field, in Arabic and English." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{position:relative;min-height:100vh;overflow-x:hidden;font-family:'Tajawal',system-ui,sans-serif;
+    color:#eef0ff;background:#0f0c29;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px 60px;}
+  .bg{position:fixed;inset:0;z-index:-3;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);}
+  .bg::before{content:"";position:absolute;inset:-60%;
+    background:conic-gradient(from 0deg,#0f0c29,#302b63,#24243e,#3a1c71,#302b63,#0f0c29);
+    animation:rot 28s linear infinite;opacity:.9;}
+  .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(75% 65% at 50% 30%,transparent,rgba(10,8,30,.88));}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  .particles{position:fixed;inset:0;z-index:-2;pointer-events:none;}
+  .pt{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#b7a6ff,#6d5bd0);
+    box-shadow:0 0 12px 2px rgba(150,120,255,.5);animation:fl ease-in-out infinite;}
+  @keyframes fl{0%{transform:translate(0,0) scale(1)}33%{transform:translate(18px,-26px) scale(1.15)}66%{transform:translate(-16px,-12px) scale(.9)}100%{transform:translate(0,0) scale(1)}}
+  .card{position:relative;width:100%;max-width:740px;background:rgba(255,255,255,.055);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.14);
+    border-radius:26px;padding:20px 30px 28px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12);
+    animation:cin .7s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes cin{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+  .topbar{display:flex;margin-bottom:6px;}
+  .uilang{display:inline-flex;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:3px;margin-inline-start:auto;}
+  .uilang button{background:transparent;border:none;color:#b9b6e0;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;
+    cursor:pointer;padding:6px 12px;border-radius:7px;transition:all .2s;}
+  .uilang button.on{background:rgba(255,255,255,.12);color:#fff;}
+  .head{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:4px;}
+  .logo{width:42px;height:42px;filter:drop-shadow(0 0 8px rgba(150,120,255,.7));}
+  .logo .draw{stroke-dasharray:90;stroke-dashoffset:90;animation:draw 2.4s ease forwards,pulse 3s ease-in-out infinite 2.4s;}
+  .logo .nib{transform-origin:center;animation:pulse 3s ease-in-out infinite;}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  .title{font-size:52px;font-weight:700;line-height:1;margin:0;letter-spacing:1px;
+    background:linear-gradient(90deg,#a78bfa,#22d3ee,#f0abfc,#a78bfa);background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    animation:grad 6s ease infinite;filter:drop-shadow(0 0 18px rgba(167,139,250,.45));}
+  .title.ar{font-family:'Amiri',serif;} .title.en{font-family:'Playfair Display',serif;font-size:46px;}
+  @keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .tag{text-align:center;color:#b9b6e0;font-size:15px;margin:8px 0 22px;line-height:1.6;}
+  .nav{position:relative;display:flex;direction:ltr;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);
+    border-radius:14px;padding:5px;margin:0 auto 24px;max-width:460px;}
+  .navbtn{flex:1;background:transparent;border:none;cursor:pointer;z-index:1;font-family:'Tajawal',sans-serif;
+    font-size:14px;font-weight:700;color:#c7c4e8;padding:11px 4px;border-radius:10px;transition:color .3s;
+    display:flex;align-items:center;justify-content:center;gap:6px;}
+  .navbtn.on{color:#fff;}
+  .navind{position:absolute;top:5px;bottom:5px;left:5px;width:calc(33.333% - 3.3px);
+    background:linear-gradient(90deg,rgba(167,139,250,.9),rgba(34,211,238,.85));border-radius:10px;
+    box-shadow:0 6px 20px -6px rgba(120,90,240,.9);transition:transform .42s cubic-bezier(.2,.9,.2,1);z-index:0;}
+  .navind.i1{transform:translateX(100%);} .navind.i2{transform:translateX(200%);}
+  .count{background:rgba(255,255,255,.2);border-radius:999px;font-size:11px;font-weight:700;padding:0 6px;min-width:8px;text-align:center;}
+  .fade{animation:fd .4s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .steps{display:flex;align-items:center;gap:9px;margin:0 0 20px;flex-wrap:wrap;justify-content:center;}
+  .step{display:flex;align-items:center;gap:7px;font-size:13px;color:#b9b6e0;}
+  .step .num{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);
+    font-size:12px;font-weight:700;color:#b9b6e0;}
+  .step.active .num{background:linear-gradient(90deg,#a78bfa,#22d3ee);color:#1a1030;border-color:transparent;}
+  .step.done .num{border-color:#a78bfa;color:#c4b5fd;}
+  .ssep{width:22px;height:1px;background:rgba(255,255,255,.15);}
+  .label{display:block;font-size:15px;font-weight:700;margin-bottom:10px;}
+  .hint{font-size:13px;color:#b9b6e0;margin:-4px 0 14px;line-height:1.6;}
+  .fieldlabel{font-size:13px;color:#b9b6e0;margin:0 0 9px;}
+  textarea,input.txt{width:100%;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.13);color:#eef0ff;
+    border-radius:12px;padding:14px 16px;font-family:inherit;font-size:16px;line-height:1.6;transition:border-color .2s,box-shadow .2s;}
+  textarea{min-height:92px;resize:vertical;} input.txt{min-height:46px;}
+  textarea:focus,input.txt:focus{outline:none;border-color:#a78bfa;box-shadow:0 0 0 3px rgba(167,139,250,.22);}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;}
+  .chip{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.13);color:#c7c4e8;font-family:inherit;
+    font-size:13.5px;cursor:pointer;padding:7px 13px;border-radius:999px;transition:all .18s;}
+  .chip:hover{border-color:#a78bfa;color:#fff;}
+  .chip.sel{background:rgba(167,139,250,.2);border-color:#a78bfa;color:#e9ddff;font-weight:600;}
+  .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .langtog{display:inline-flex;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:3px;}
+  .langtog button{background:transparent;border:none;color:#b9b6e0;font-family:inherit;font-size:14px;font-weight:600;
+    cursor:pointer;padding:7px 14px;border-radius:8px;transition:all .2s;}
+  .langtog button.on{background:rgba(255,255,255,.12);color:#fff;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:linear-gradient(90deg,#a78bfa,#22d3ee);color:#171233;border:none;border-radius:12px;cursor:pointer;
+    font-family:inherit;font-size:16px;font-weight:700;padding:13px 24px;transition:transform .12s,filter .2s;
+    box-shadow:0 10px 28px -12px rgba(120,90,240,.8);}
+  .btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;}
+  .btn.ghost{background:transparent;color:#c7c4e8;border:1px solid rgba(255,255,255,.18);box-shadow:none;}
+  .btn.ghost:hover:not(:disabled){color:#fff;border-color:rgba(255,255,255,.4);filter:none;}
+  .btn.sm{font-size:14px;padding:10px 16px;}
+  .q{margin-bottom:22px;} .q:last-child{margin-bottom:6px;}
+  .qhead{display:flex;gap:11px;align-items:flex-start;margin-bottom:11px;}
+  .qnum{flex:none;width:26px;height:26px;border-radius:8px;margin-top:1px;background:rgba(167,139,250,.2);
+    color:#c4b5fd;display:grid;place-items:center;font-weight:700;font-size:13px;border:1px solid rgba(167,139,250,.35);}
+  .qtext{font-size:16px;font-weight:600;line-height:1.55;}
+  .terminal{background:rgba(8,6,22,.72);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;box-shadow:inset 0 0 30px rgba(0,0,0,.5);}
+  .termbar{display:flex;align-items:center;gap:8px;padding:11px 15px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07);direction:ltr;}
+  .tdot{width:12px;height:12px;border-radius:50%;} .tdot.r{background:#ff5f56}.tdot.y{background:#ffbd2e}.tdot.g{background:#27c93f}
+  .tname{margin-left:10px;color:#8f8cba;font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+  .tcontent{padding:20px 22px;max-height:340px;overflow:auto;}
+  .pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono','Tajawal',monospace;
+    font-size:14px;line-height:1.9;color:#d7d9ff;animation:fd .45s cubic-bezier(.2,.8,.2,1) both;}
+  .pre.ar{font-family:'Tajawal',sans-serif;}
+  .tabs{position:relative;display:flex;direction:ltr;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);
+    border-radius:12px;padding:4px;margin:0 auto 18px;max-width:300px;}
+  .tab{flex:1;background:transparent;border:none;cursor:pointer;z-index:1;font-family:'Tajawal',sans-serif;
+    font-size:14px;font-weight:700;color:#c7c4e8;padding:9px 0;border-radius:9px;transition:color .3s;}
+  .tab.on{color:#fff;}
+  .tabind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);
+    background:linear-gradient(90deg,rgba(167,139,250,.9),rgba(34,211,238,.85));border-radius:9px;
+    box-shadow:0 6px 20px -6px rgba(120,90,240,.9);transition:transform .42s cubic-bezier(.2,.9,.2,1);z-index:0;}
+  .tabind.en{transform:translateX(100%);}
+  .copy{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-family:'Tajawal',sans-serif;
+    font-size:15px;font-weight:700;padding:12px 26px;border-radius:14px;border:1px solid rgba(255,255,255,.16);
+    background:linear-gradient(90deg,rgba(167,139,250,.22),rgba(34,211,238,.18));color:#fff;transition:all .3s;
+    box-shadow:0 10px 30px -12px rgba(120,90,240,.7);}
+  .copy:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.32);}
+  .copy.done{background:rgba(34,197,94,.16);border-color:#22c55e;color:#22c55e;box-shadow:0 10px 30px -12px rgba(34,197,94,.7);}
+  .copy .ico{display:inline-flex;} .copy.done .ico{animation:pop .5s cubic-bezier(.18,1.5,.4,1);}
+  @keyframes pop{0%{transform:scale(0) rotate(-25deg)}60%{transform:scale(1.35) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px;}
+  .teach{margin-top:16px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.28);border-radius:14px;padding:18px 20px;}
+  .teach h4{margin:0 0 10px;font-size:15px;color:#7fe0ee;}
+  .teach .body{white-space:pre-wrap;line-height:1.85;font-size:14.5px;color:#dbe9ff;}
+  .err{background:rgba(220,90,90,.14);border:1px solid rgba(220,90,90,.4);color:#f0b4b4;padding:12px 16px;border-radius:12px;font-size:14px;margin-top:16px;}
+  .toast{background:rgba(167,139,250,.16);border:1px solid #a78bfa;color:#d6c8ff;padding:10px 16px;border-radius:12px;font-size:14px;margin-top:14px;font-weight:600;}
+  .loader{display:flex;align-items:center;justify-content:center;gap:14px;padding:34px 0;color:#c7c4e8;font-size:15px;text-align:center;}
+  .spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#a78bfa;animation:sp .8s linear infinite;}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .saved{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 18px;margin-bottom:12px;}
+  .saved .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+  .saved .idea{font-weight:700;font-size:15px;} .saved .date{font-size:12px;color:#b9b6e0;}
+  .saved .snip{font-size:13.5px;color:#b9b6e0;line-height:1.7;max-height:66px;overflow:hidden;margin-bottom:12px;white-space:pre-wrap;}
+  .savedact{display:flex;gap:8px;flex-wrap:wrap;}
+  .mini{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#eef0ff;border-radius:9px;
+    padding:7px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
+  .mini:hover{border-color:#a78bfa;} .mini.danger:hover{border-color:#e08585;color:#f0b4b4;}
+  .empty{text-align:center;color:#b9b6e0;padding:30px 10px;line-height:1.9;}
+  .foot{text-align:center;color:#9a97c4;font-size:13px;margin-top:24px;line-height:1.7;}
+  .foot a{color:#c4b5fd;text-decoration:none;} .foot a:hover{text-decoration:underline;}
+  @media(max-width:540px){.title.ar{font-size:44px;}.title.en{font-size:38px;}.card{padding:16px 18px 22px;}.navbtn{font-size:13px;}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="particles" id="particles"></div>
+<div class="card">
+  <div class="topbar">
+    <div class="uilang" id="uilang"></div>
+  </div>
+  <div class="head">
+    <svg class="logo" viewBox="0 0 48 48" fill="none">
+      <path class="draw" d="M8 40c4-2 6-6 9-11l16-16 5 5-16 16c-5 3-9 5-11 9z" stroke="url(#lg)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path class="nib" d="M33 13l5 5" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round"/>
+      <circle class="nib" cx="10" cy="39" r="2" fill="#f0abfc"/>
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+    </svg>
+    <h1 class="title" id="title"></h1>
+  </div>
+  <p class="tag" id="tag"></p>
+  <div class="nav" id="nav"></div>
+  <div id="content"></div>
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+const COPY_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const CHECK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+const STORE_KEY = "saql:saved";
+
+// ---------- i18n ----------
+const T = {
+  ar: {
+    title:"صَقْل", tag:"حوّل أي فكرة إلى برومبت احترافي — في كل المجالات",
+    nav_builder:"✦ المُنشئ", nav_ready:"⧉ قالب جاهز", nav_saved:"★ محفوظاتي",
+    step_idea:"فكرتك", step_q:"أسئلة", step_result:"البرومبت",
+    domain_label:"اختر المجال (اختياري):",
+    idea_label:"ما الفكرة التي في بالك؟",
+    idea_hint:"اكتبها بعفوية — مثل: «حسّن أدائي في البرمجة»، «اكتب لي عن التسويق».",
+    idea_ph:"اكتب فكرتك هنا…",
+    promptlang:"لغة البرومبت:", analyze:"حلّل فكرتي ←",
+    q_label:"أجب عمّا تستطيع — والباقي أتركه لي",
+    q_hint:"اضغط خياراً سريعاً أو اكتب بحرية. لست مضطراً للإجابة على الكل.",
+    ans_ph:"أو اكتب إجابتك هنا…",
+    build:"✦ صُغ البرومبت", back:"رجوع",
+    copy:"نسخ البرومبت", copied:"تم النسخ!",
+    improve:"✦ حسّن أكثر", why_show:"؟ لماذا هذا البرومبت", why_hide:"؟ إخفاء الشرح",
+    save:"★ احفظ", teach_title:"◆ الشرح التعليمي",
+    editans:"↻ عدّل الإجابات", newidea:"فكرة جديدة",
+    ready_hint:"برومبت جاهز يصنع لك البرومبتات — انسخه، الصقه في أي نموذج، واملأ فكرتك مكان القوس.",
+    saved_empty:"لا توجد برومبتات محفوظة بعد.<br>أنشئ برومبتاً من «المُنشئ» واضغط «احفظ» ليظهر هنا — ويبقى حتى لو أغلقت الصفحة.",
+    open:"فتح", copysaved:"نسخ", del:"حذف",
+    ld_analyze:"أحلّل فكرتك وأصوغ الأسئلة المهمة…", ld_build:"أصوغ لك برومبتاً محترفاً…",
+    ld_improve:"أحسّن البرومبت ليصبح أقوى…", ld_explain:"أحضّر الشرح التعليمي…",
+    t_saved:"تم الحفظ في محفوظاتي ★", t_improved:"تم تحسين البرومبت ✦", t_copied:"تم النسخ ★",
+    err:"حدث خطأ، حاول مجدداً.", err_q:"لم أستطع توليد الأسئلة، حاول بصياغة أوضح.",
+    foot_pre:"مبني على مبادئ ", foot_link:"هندسة الأوامر", foot_post:" · محفوظاتك تبقى على جهازك"
+  },
+  en: {
+    title:"Saql", tag:"Turn any idea into a professional prompt — across every field",
+    nav_builder:"✦ Builder", nav_ready:"⧉ Ready template", nav_saved:"★ Saved",
+    step_idea:"Your idea", step_q:"Questions", step_result:"Prompt",
+    domain_label:"Choose a field (optional):",
+    idea_label:"What idea do you have in mind?",
+    idea_hint:"Write it casually — e.g. “improve my coding”, “write about marketing”.",
+    idea_ph:"Type your idea here…",
+    promptlang:"Prompt language:", analyze:"Analyze my idea →",
+    q_label:"Answer what you can — I'll handle the rest",
+    q_hint:"Tap a quick option or type freely. You don't have to answer all.",
+    ans_ph:"Or type your answer here…",
+    build:"✦ Craft the prompt", back:"Back",
+    copy:"Copy prompt", copied:"Copied!",
+    improve:"✦ Improve more", why_show:"? Why this prompt", why_hide:"? Hide explanation",
+    save:"★ Save", teach_title:"◆ How it works",
+    editans:"↻ Edit answers", newidea:"New idea",
+    ready_hint:"A ready prompt that builds prompts for you — copy it, paste into any model, and fill your idea in the brackets.",
+    saved_empty:"No saved prompts yet.<br>Create one in “Builder” and tap “Save” — it stays here even if you close the page.",
+    open:"Open", copysaved:"Copy", del:"Delete",
+    ld_analyze:"Analyzing your idea and crafting the key questions…", ld_build:"Crafting a professional prompt…",
+    ld_improve:"Improving the prompt to make it stronger…", ld_explain:"Preparing the explanation…",
+    t_saved:"Saved to your library ★", t_improved:"Prompt improved ✦", t_copied:"Copied ★",
+    err:"Something went wrong, please try again.", err_q:"I couldn't generate questions, try a clearer idea.",
+    foot_pre:"Built on ", foot_link:"prompt engineering", foot_post:" principles · your library stays on your device"
+  }
+};
+const DOMAINS = [
+  {ar:"برمجة",en:"Programming"},{ar:"تسويق",en:"Marketing"},{ar:"كتابة وتأليف",en:"Writing"},
+  {ar:"تعليم وشرح",en:"Education"},{ar:"تصميم",en:"Design"},{ar:"أعمال وإدارة",en:"Business"},
+  {ar:"تحليل بيانات",en:"Data analysis"},{ar:"بحث علمي",en:"Research"},{ar:"ترجمة",en:"Translation"},
+  {ar:"مجال آخر",en:"Other"}
+];
+const OTHER = {ar:"مجال آخر",en:"Other"};
+
+const READY = {
+  ar: `أنت خبير عالمي في هندسة الأوامر (Prompt Engineering) بخبرة عميقة في جميع المجالات: البرمجة، الكتابة، التسويق، التعليم، التصميم، الأعمال والبحث.
+
+مهمتك: تحويل الفكرة التي سيقدّمها المستخدم إلى برومبت احترافي متكامل وجاهز للاستخدام مع أي نموذج ذكاء اصطناعي، بحيث يعطي أفضل نتيجة ممكنة.
+
+عند استلام الفكرة، اصنع البرومبت وفق هذه العناصر:
+
+١. الدور: امنح النموذج دوراً واضحاً ومناسباً للمجال.
+٢. السياق: أضف الخلفية والمعلومات الضرورية لفهم المطلوب بدقّة.
+٣. الجمهور: حدّد لمن هذا المحتوى وما مستوى معرفته.
+٤. الهدف: عرّف بوضوح النتيجة النهائية المطلوبة.
+٥. الصيغة والطول: حدّد شكل المخرج (نقاط، جدول، فقرات، كود...) وطوله المناسب.
+٦. النبرة والأسلوب: اذكر الأسلوب المطلوب (رسمي، ودّي، إبداعي، تقني...).
+٧. القيود: أضف أي شروط أو ممنوعات أو معايير جودة.
+
+إن كانت الفكرة ناقصة التفاصيل، اسأل المستخدم سؤالاً أو سؤالين جوهريين قبل الصياغة.
+
+أخرِج البرومبت النهائي فقط، منسّقاً وجاهزاً للنسخ، دون أي شرح إضافي.
+
+الفكرة: [اكتب فكرتك هنا]`,
+  en: `You are a world-class prompt engineering expert with deep experience across every domain: programming, writing, marketing, education, design, business, and research.
+
+Your task: transform the idea the user provides into a complete, professional prompt that is ready to use with any AI model and produces the best possible result.
+
+When you receive the idea, build the prompt around these elements:
+
+1. Role: give the model a clear role suited to the domain.
+2. Context: add the background needed to understand the task precisely.
+3. Audience: define who the output is for and their level of knowledge.
+4. Goal: clearly state the exact final outcome required.
+5. Format & length: specify the output shape (bullets, table, paragraphs, code...) and length.
+6. Tone & style: state the required voice (formal, friendly, creative, technical...).
+7. Constraints: add any conditions, exclusions, or quality standards.
+
+If the idea lacks detail, ask the user one or two essential questions before writing.
+
+Output only the final prompt, formatted and ready to copy, with no extra explanation.
+
+Idea: [write your idea here]`
+};
+
+// ---------- state ----------
+const navLang = (navigator.language||"en").toLowerCase();
+const state = {
+  uiLang: navLang.startsWith("ar") ? "ar" : "en",
+  view:"builder", stage:"idea", idea:"", domain:"", outLang:"ar",
+  questions:[], answers:{}, finalPrompt:"", explanation:"", teachOpen:false,
+  readyTab:"ar", loading:false, loadMsg:"", error:"", toast:""
+};
+state.outLang = state.uiLang;
+state.readyTab = state.uiLang;
+function t(k){ return T[state.uiLang][k]; }
+
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); } catch(e){ saved = []; }
+function persist(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(saved)); }catch(e){} }
+
+// ---------- particles ----------
+(function(){
+  const box = document.getElementById("particles");
+  let html = "";
+  for(let i=0;i<18;i++){
+    const size = 4 + Math.random()*11, left = Math.random()*100, top = Math.random()*100;
+    const dur = 11 + Math.random()*14, delay = Math.random()*8, op = 0.15 + Math.random()*0.4;
+    html += `<span class="pt" style="left:${left}%;top:${top}%;width:${size}px;height:${size}px;opacity:${op};animation-duration:${dur}s;animation-delay:${delay}s"></span>`;
+  }
+  box.innerHTML = html;
+})();
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function flashToast(m){ state.toast = m; render(); setTimeout(()=>{ state.toast=""; render(); },2200); }
+function domainLabel(d){ const o = DOMAINS.find(x=>x.ar===d||x.en===d); return o? o[state.uiLang] : d; }
+function isOther(d){ return d===OTHER.ar || d===OTHER.en; }
+
+async function callAPI(system, user){
+  const r = await fetch("/api/generate", { method:"POST", headers:{"content-type":"application/json"},
+    body: JSON.stringify({ system, user }) });
+  let data; try{ data = await r.json(); }catch(e){ throw new Error(t("err")); }
+  if(!r.ok) throw new Error(data.error || t("err"));
+  return (data.text || "").trim();
+}
+function extractJSON(x){
+  const c = x.replace(/```json|```/g,"").trim();
+  const s = c.indexOf("{"), e = c.lastIndexOf("}");
+  if(s===-1||e===-1) throw new Error("bad");
+  return JSON.parse(c.slice(s,e+1));
+}
+
+// ---------- API flows (bilingual system prompts) ----------
+async function analyze(){
+  if(!state.idea.trim()) return;
+  state.loading=true; state.loadMsg=t("ld_analyze"); state.error=""; render();
+  try{
+    const en = state.uiLang==="en";
+    const domTxt = state.domain && !isOther(state.domain)
+      ? (en?`Domain: ${domainLabel(state.domain)}.`:`المجال: ${state.domain}.`)
+      : (en?"Infer the domain from the idea itself.":"استنتج المجال من الفكرة نفسها.");
+    const system = en
+      ? "You are a professional prompt engineering expert covering all domains (programming, writing, marketing, education, design, business, research, etc.).\nTransform the user's vague idea into short, smart questions that surface everything needed to craft a strong prompt in its domain.\n- Generate only 3 to 5 essential questions, ordered by importance, well-suited to the domain.\n- For each question provide 2 to 4 quick, realistic suggested options.\n- Questions and options in English, concise and clear.\nReturn ONLY valid JSON in this exact shape with no extra text or markdown:\n{\"questions\":[{\"q\":\"question text\",\"options\":[\"opt\",\"opt\"]}]}"
+      : "أنت خبير محترف في هندسة الأوامر وتغطّي كل المجالات (برمجة، كتابة، تسويق، تعليم، تصميم، أعمال، بحث، وغيرها).\nحوّل فكرة المستخدم الغامضة إلى أسئلة قصيرة ذكية تكشف كل ما يلزم لصياغة برومبت قوي في مجالها.\n- ولّد من 3 إلى 5 أسئلة جوهرية فقط، مرتّبة من الأهم، ومناسبة تماماً لطبيعة المجال.\n- لكل سؤال من 2 إلى 4 خيارات مقترحة سريعة وواقعية.\n- الأسئلة والخيارات بالعربية، مختصرة وواضحة.\nأعد فقط JSON صالحاً بهذا الشكل بدون أي نص أو ماركداون:\n{\"questions\":[{\"q\":\"نص السؤال\",\"options\":[\"خيار\",\"خيار\"]}]}";
+    const userMsg = en ? `${domTxt}\nUser's idea: "${state.idea.trim()}"` : `${domTxt}\nفكرة المستخدم: "${state.idea.trim()}"`;
+    const raw = await callAPI(system, userMsg);
+    const parsed = extractJSON(raw);
+    const qs = (parsed.questions||[]).slice(0,5).map(q=>({ q:q.q, options:Array.isArray(q.options)?q.options.slice(0,4):[] }));
+    if(!qs.length) throw new Error(t("err_q"));
+    state.questions=qs; state.answers={}; state.stage="questions";
+  }catch(e){ state.error = e.message || t("err"); }
+  finally{ state.loading=false; render(); }
+}
+
+async function build(){
+  state.loading=true; state.loadMsg=t("ld_build"); state.error=""; state.explanation=""; state.teachOpen=false; render();
+  try{
+    const en = state.uiLang==="en";
+    const qa = state.questions.map((q,i)=>{
+      const a = state.answers[i]&&state.answers[i].trim() ? state.answers[i].trim() : (en?"leave it to the model":"اترك للنموذج اختياره");
+      return `- ${q.q}\n  ${en?"Answer":"الإجابة"}: ${a}`;
+    }).join("\n");
+    const langLine = state.outLang==="ar"
+      ? (en?"Write the final prompt in clear, formal Arabic.":"اكتب البرومبت بالعربية الفصحى الواضحة.")
+      : (en?"Write the final prompt in clear professional English.":"اكتب البرومبت بالإنجليزية الاحترافية الواضحة.");
+    const domLine = state.domain && !isOther(state.domain) ? (en?`Domain: ${domainLabel(state.domain)}.\n`:`المجال: ${state.domain}.\n`) : "";
+    const system = en
+      ? "You are a top-tier prompt engineering expert covering all domains. Write ONE professional, powerful prompt ready to copy into any AI model.\n"+langLine+"\nInclude where relevant: a clear role, precise context/audience/goal, format/length/tone, and useful instructions or constraints suited to the domain.\nReturn only the prompt text, with no explanation, preamble, or surrounding quotes."
+      : "أنت خبير هندسة أوامر من الطراز الأول تغطّي جميع المجالات. اكتب برومبتاً واحداً محترفاً وقوياً جاهزاً للنسخ في أي نموذج ذكاء اصطناعي.\n"+langLine+"\nاجعله يتضمّن عند الحاجة: دوراً واضحاً، السياق والجمهور والهدف بدقّة، الصيغة والطول والنبرة، وتعليمات أو قيوداً مفيدة تناسب المجال.\nأعد نص البرومبت فقط بدون شرح أو مقدمة أو علامات اقتباس محيطة.";
+    const userMsg = en ? `${domLine}Idea: "${state.idea.trim()}"\n\nDetails:\n${qa}` : `${domLine}الفكرة: "${state.idea.trim()}"\n\nتفاصيل:\n${qa}`;
+    const out = await callAPI(system, userMsg);
+    state.finalPrompt = out.replace(/^["'`]+|["'`]+$/g,"").trim(); state.stage="result";
+  }catch(e){ state.error = e.message || t("err"); }
+  finally{ state.loading=false; render(); }
+}
+
+async function improve(){
+  state.loading=true; state.loadMsg=t("ld_improve"); state.error=""; state.explanation=""; state.teachOpen=false; render();
+  try{
+    const en = state.uiLang==="en";
+    const system = en
+      ? "You are a prompt engineering expert. Rewrite the following prompt to be stronger, sharper, more professional and complete, preserving its goal and language.\nIncrease clarity of role, context, constraints, and format where helpful without unnecessary length.\nReturn only the improved prompt text, with no explanation or surrounding quotes."
+      : "أنت خبير هندسة أوامر. أعد صياغة البرومبت التالي ليصبح أقوى وأدق وأكثر احترافاً واكتمالاً، مع الحفاظ على هدفه ولغته.\nزِد وضوح الدور والسياق والقيود والصيغة عند الحاجة دون إطالة غير مبرّرة.\nأعد نص البرومبت المحسّن فقط بدون شرح أو علامات اقتباس.";
+    const out = await callAPI(system, state.finalPrompt);
+    state.finalPrompt = out.replace(/^["'`]+|["'`]+$/g,"").trim();
+    state.loading=false; flashToast(t("t_improved"));
+  }catch(e){ state.error = e.message || t("err"); state.loading=false; render(); }
+}
+
+async function explain(){
+  if(state.explanation){ state.teachOpen=!state.teachOpen; render(); return; }
+  state.loading=true; state.loadMsg=t("ld_explain"); state.error=""; render();
+  try{
+    const en = state.uiLang==="en";
+    const system = en
+      ? "You are a friendly prompt engineering teacher. Explain in simple language why this prompt is written the way it is and which techniques it uses (role, context, audience, format, tone, step-by-step, examples, constraints).\nUse short bullet points starting with '•', each linking a part of the prompt to the technique and its benefit. In English, concise."
+      : "أنت معلّم ودود لهندسة الأوامر. اشرح بلغة بسيطة لماذا صيغ هذا البرومبت بهذه الطريقة وما التقنيات المستخدمة (تحديد الدور، السياق، الجمهور، الصيغة، النبرة، التفكير خطوة بخطوة، الأمثلة، القيود).\nاستخدم نقاطاً قصيرة تبدأ بـ «•»، كل نقطة تربط جزءاً من البرومبت بالتقنية وفائدتها. بالعربية وباختصار.";
+    const userMsg = en ? `Explain this prompt for learning:\n\n${state.finalPrompt}` : `اشرح هذا البرومبت تعليمياً:\n\n${state.finalPrompt}`;
+    const out = await callAPI(system, userMsg);
+    state.explanation = out; state.teachOpen=true;
+  }catch(e){ state.error = e.message || t("err"); }
+  finally{ state.loading=false; render(); }
+}
+
+function saveCurrent(){
+  const locale = state.uiLang==="ar" ? "ar-EG" : "en-US";
+  const item = { id:String(Date.now()), idea:state.idea.trim()||t("nav_saved"), domain:state.domain, prompt:state.finalPrompt,
+    lang:state.outLang, date:new Date().toLocaleDateString(locale,{day:"numeric",month:"long"}) };
+  saved.unshift(item); persist(); flashToast(t("t_saved"));
+}
+function removeSaved(id){ saved = saved.filter(s=>s.id!==id); persist(); render(); }
+function openSaved(id){
+  const s = saved.find(x=>x.id===id); if(!s) return;
+  state.idea=s.idea; state.domain=s.domain||""; state.outLang=s.lang||"ar";
+  state.finalPrompt=s.prompt; state.explanation=""; state.teachOpen=false; state.stage="result"; state.view="builder"; render();
+}
+function reset(){
+  state.stage="idea"; state.idea=""; state.domain=""; state.questions=[]; state.answers={};
+  state.finalPrompt=""; state.explanation=""; state.teachOpen=false; state.error=""; render();
+}
+
+function doCopy(text, btn){
+  navigator.clipboard.writeText(text).then(()=>{
+    if(!btn) return;
+    btn.classList.add("done");
+    const lbl = btn.querySelector(".lbl"), ico = btn.querySelector(".ico");
+    const orig = lbl ? lbl.textContent : "";
+    if(ico) ico.innerHTML = CHECK_SVG; if(lbl) lbl.textContent = t("copied");
+    setTimeout(()=>{ btn.classList.remove("done"); if(ico) ico.innerHTML = COPY_SVG; if(lbl) lbl.textContent = orig; },2000);
+  });
+}
+
+// ---------- rendering ----------
+function copyBtn(){ return `<button class="copy" data-act="copy"><span class="ico">${COPY_SVG}</span><span class="lbl">${t("copy")}</span></button>`; }
+
+function navHTML(){
+  const idx = state.view==="builder"?0:state.view==="ready"?1:2;
+  const cnt = saved.length>0 ? `<span class="count">${saved.length}</span>` : "";
+  return `<span class="navind ${idx===1?"i1":idx===2?"i2":""}"></span>
+    <button class="navbtn ${state.view==="builder"?"on":""}" data-act="view" data-v="builder">${t("nav_builder")}</button>
+    <button class="navbtn ${state.view==="ready"?"on":""}" data-act="view" data-v="ready">${t("nav_ready")}</button>
+    <button class="navbtn ${state.view==="saved"?"on":""}" data-act="view" data-v="saved">${t("nav_saved")} ${cnt}</button>`;
+}
+
+function stepsHTML(){
+  const steps=[["idea",t("step_idea")],["questions",t("step_q")],["result",t("step_result")]];
+  const si = steps.findIndex(s=>s[0]===state.stage);
+  return `<div class="steps">`+steps.map((s,i)=>{
+    const cls = i===si?"active":i<si?"done":"";
+    const sep = i<steps.length-1?`<span class="ssep"></span>`:"";
+    return `<div class="step ${cls}"><span class="num">${i<si?"✓":i+1}</span>${s[1]}</div>${sep}`;
+  }).join("")+`</div>`;
+}
+
+function terminalHTML(name,dir,text){
+  return `<div class="terminal"><div class="termbar"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span><span class="tname">${name}</span></div>
+    <div class="tcontent"><pre class="pre ${dir==="rtl"?"ar":""}" dir="${dir}">${esc(text)}</pre></div></div>`;
+}
+
+function builderHTML(){
+  let h = stepsHTML();
+  if(state.loading){ return h + `<div class="loader"><span class="spin"></span>${state.loadMsg}</div>`; }
+  if(state.stage==="idea"){
+    h += `<p class="fieldlabel">${t("domain_label")}</p><div class="chips">`+
+      DOMAINS.map(d=>`<button class="chip ${state.domain===d[state.uiLang]?"sel":""}" data-act="domain" data-d="${esc(d[state.uiLang])}">${d[state.uiLang]}</button>`).join("")+`</div>`;
+    h += `<label class="label">${t("idea_label")}</label>
+      <p class="hint">${t("idea_hint")}</p>
+      <textarea data-field="idea" dir="auto" placeholder="${t("idea_ph")}">${esc(state.idea)}</textarea>
+      <div class="row" style="justify-content:space-between;margin-top:16px">
+        <div class="row" style="gap:8px"><span style="font-size:13px;color:#b9b6e0">${t("promptlang")}</span>
+          <div class="langtog"><button class="${state.outLang==="ar"?"on":""}" data-act="lang" data-l="ar">عربي</button>
+          <button class="${state.outLang==="en"?"on":""}" data-act="lang" data-l="en">English</button></div></div>
+        <button class="btn" data-act="analyze" ${state.idea.trim()?"":"disabled"}>${t("analyze")}</button>
+      </div>`;
+  } else if(state.stage==="questions"){
+    h += `<label class="label">${t("q_label")}</label><p class="hint">${t("q_hint")}</p>`;
+    h += state.questions.map((q,i)=>{
+      const chips = q.options.length? `<div class="chips">`+q.options.map(o=>`<button class="chip ${state.answers[i]===o?"sel":""}" data-act="ans" data-qi="${i}" data-o="${esc(o)}">${esc(o)}</button>`).join("")+`</div>`:"";
+      return `<div class="q"><div class="qhead"><span class="qnum">${i+1}</span><span class="qtext">${esc(q.q)}</span></div>
+        ${chips}<input class="txt" dir="auto" data-afield="${i}" value="${esc(state.answers[i]||"")}" placeholder="${t("ans_ph")}"/></div>`;
+    }).join("");
+    h += `<div class="actions"><button class="btn" data-act="build">${t("build")}</button>
+      <button class="btn ghost" data-act="reset">${t("back")}</button></div>`;
+  } else {
+    h += terminalHTML(`saql-prompt · ${state.outLang==="ar"?"arabic":"english"}.txt`, state.outLang==="ar"?"rtl":"ltr", state.finalPrompt);
+    h += `<div class="actions">${copyBtn()}
+      <button class="btn sm" data-act="improve">${t("improve")}</button>
+      <button class="btn ghost sm" data-act="explain">${state.teachOpen?t("why_hide"):t("why_show")}</button>
+      <button class="btn ghost sm" data-act="save">${t("save")}</button></div>`;
+    if(state.teachOpen && state.explanation){
+      h += `<div class="teach"><h4>${t("teach_title")}</h4><div class="body" dir="auto">${esc(state.explanation)}</div></div>`;
+    }
+    h += `<div class="actions" style="margin-top:12px">
+      <button class="btn ghost sm" data-act="editans">${t("editans")}</button>
+      <button class="btn ghost sm" data-act="reset">${t("newidea")}</button></div>`;
+  }
+  if(state.error) h += `<div class="err">${esc(state.error)}</div>`;
+  if(state.toast) h += `<div class="toast">${esc(state.toast)}</div>`;
+  return h;
+}
+
+function readyHTML(){
+  let h = `<p class="hint" style="text-align:center;margin-bottom:16px">${t("ready_hint")}</p>`;
+  h += `<div class="tabs"><span class="tabind ${state.readyTab==="en"?"en":""}"></span>
+    <button class="tab ${state.readyTab==="ar"?"on":""}" data-act="rtab" data-t="ar">العربية</button>
+    <button class="tab ${state.readyTab==="en"?"on":""}" data-act="rtab" data-t="en">English</button></div>`;
+  h += terminalHTML(`saql-template · ${state.readyTab==="ar"?"arabic":"english"}.txt`, state.readyTab==="ar"?"rtl":"ltr", READY[state.readyTab]);
+  h += `<div class="actions" style="justify-content:center">${copyBtn()}</div>`;
+  return h;
+}
+
+function savedHTML(){
+  if(!saved.length) return `<div class="empty">${t("saved_empty")}</div>`;
+  return saved.map(s=>`<div class="saved"><div class="meta"><span class="idea">${esc(s.idea)}</span>
+    <span class="date">${s.domain?esc(domainLabel(s.domain))+" · ":""}${esc(s.date)}</span></div>
+    <div class="snip" dir="auto">${esc(s.prompt)}</div>
+    <div class="savedact"><button class="mini" data-act="open" data-id="${s.id}">${t("open")}</button>
+    <button class="mini" data-act="copysaved" data-id="${s.id}">${t("copysaved")}</button>
+    <button class="mini danger" data-act="del" data-id="${s.id}">${t("del")}</button></div></div>`).join("");
+}
+
+function render(){
+  document.documentElement.lang = state.uiLang;
+  document.documentElement.dir = state.uiLang==="ar" ? "rtl" : "ltr";
+  const titleEl = document.getElementById("title");
+  titleEl.textContent = t("title");
+  titleEl.className = "title " + state.uiLang;
+  document.getElementById("tag").textContent = t("tag");
+  document.getElementById("uilang").innerHTML =
+    `<button class="${state.uiLang==="ar"?"on":""}" data-act="ui" data-u="ar">العربية</button>
+     <button class="${state.uiLang==="en"?"on":""}" data-act="ui" data-u="en">EN</button>`;
+  document.getElementById("foot").innerHTML =
+    `${t("foot_pre")}<a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noreferrer">${t("foot_link")}</a>${t("foot_post")}`;
+  document.getElementById("nav").innerHTML = navHTML();
+  const inner = state.view==="builder"?builderHTML():state.view==="ready"?readyHTML():savedHTML();
+  document.getElementById("content").innerHTML = `<div class="fade">${inner}</div>`;
+}
+
+// ---------- events ----------
+document.body.addEventListener("click", (e)=>{
+  const el = e.target.closest("[data-act]"); if(!el) return;
+  const act = el.getAttribute("data-act");
+  if(act==="ui"){ state.uiLang=el.getAttribute("data-u"); render(); }
+  else if(act==="view"){ state.view=el.getAttribute("data-v"); render(); }
+  else if(act==="domain"){ const d=el.getAttribute("data-d"); state.domain = state.domain===d?"":d; render(); }
+  else if(act==="lang"){ state.outLang=el.getAttribute("data-l"); render(); }
+  else if(act==="analyze"){ analyze(); }
+  else if(act==="ans"){ const qi=+el.getAttribute("data-qi"); state.answers[qi]=el.getAttribute("data-o"); render(); }
+  else if(act==="build"){ build(); }
+  else if(act==="reset"){ reset(); }
+  else if(act==="improve"){ improve(); }
+  else if(act==="explain"){ explain(); }
+  else if(act==="save"){ saveCurrent(); }
+  else if(act==="editans"){ state.stage="questions"; render(); }
+  else if(act==="rtab"){ state.readyTab=el.getAttribute("data-t"); render(); }
+  else if(act==="copy"){ const txt = state.view==="ready"?READY[state.readyTab]:state.finalPrompt; doCopy(txt, el); }
+  else if(act==="open"){ openSaved(el.getAttribute("data-id")); }
+  else if(act==="copysaved"){ const s=saved.find(x=>x.id===el.getAttribute("data-id")); if(s) doCopy(s.prompt, null); flashToast(t("t_copied")); }
+  else if(act==="del"){ removeSaved(el.getAttribute("data-id")); }
+});
+
+document.body.addEventListener("input", (e)=>{
+  const el = e.target;
+  if(el.getAttribute("data-field")==="idea"){
+    state.idea = el.value;
+    const btn = document.querySelector('[data-act="analyze"]');
+    if(btn){ if(state.idea.trim()) btn.removeAttribute("disabled"); else btn.setAttribute("disabled",""); }
+  } else if(el.hasAttribute("data-afield")){
+    state.answers[+el.getAttribute("data-afield")] = el.value;
+  }
+});
+
+render();
+</script>
+</body>
+</html>

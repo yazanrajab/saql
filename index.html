@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230f0c29'/%3E%3Cpath d='M8 40c4-2 6-6 9-11l16-16 5 5-16 16c-5 3-9 5-11 9z' fill='none' stroke='%23a78bfa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M33 13l5 5' stroke='%2322d3ee' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
 <title>صَقْل — Saql · Professional Prompt Crafting</title>
 <meta name="description" content="Saql turns any idea into a professional prompt through smart questions — across every field, in Arabic and English." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,9 +50,9 @@
   .nav{position:relative;display:flex;direction:ltr;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);
     border-radius:14px;padding:5px;margin:0 auto 24px;max-width:460px;}
   .navbtn{flex:1;background:transparent;border:none;cursor:pointer;z-index:1;font-family:'Tajawal',sans-serif;
-    font-size:14px;font-weight:700;color:#c7c4e8;padding:11px 4px;border-radius:10px;transition:color .3s;
+    font-size:14px;font-weight:700;color:#c7c4e8;padding:11px 4px;border-radius:10px;transition:color .3s,background .3s;
     display:flex;align-items:center;justify-content:center;gap:6px;}
-  .navbtn.on{color:#fff;}
+  .navbtn.on{color:#171233;background:linear-gradient(90deg,rgba(167,139,250,.95),rgba(34,211,238,.9));border-radius:10px;box-shadow:0 6px 18px -6px rgba(120,90,240,.9);}
   .navind{position:absolute;top:5px;bottom:5px;left:5px;width:calc(33.333% - 3.3px);
     background:linear-gradient(90deg,rgba(167,139,250,.9),rgba(34,211,238,.85));border-radius:10px;
     box-shadow:0 6px 20px -6px rgba(120,90,240,.9);transition:transform .42s cubic-bezier(.2,.9,.2,1);z-index:0;}
@@ -108,8 +109,8 @@
   .tabs{position:relative;display:flex;direction:ltr;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);
     border-radius:12px;padding:4px;margin:0 auto 18px;max-width:300px;}
   .tab{flex:1;background:transparent;border:none;cursor:pointer;z-index:1;font-family:'Tajawal',sans-serif;
-    font-size:14px;font-weight:700;color:#c7c4e8;padding:9px 0;border-radius:9px;transition:color .3s;}
-  .tab.on{color:#fff;}
+    font-size:14px;font-weight:700;color:#c7c4e8;padding:9px 0;border-radius:9px;transition:color .3s,background .3s;}
+  .tab.on{color:#171233;background:linear-gradient(90deg,rgba(167,139,250,.95),rgba(34,211,238,.9));border-radius:9px;box-shadow:0 6px 18px -6px rgba(120,90,240,.9);}
   .tabind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);
     background:linear-gradient(90deg,rgba(167,139,250,.9),rgba(34,211,238,.85));border-radius:9px;
     box-shadow:0 6px 20px -6px rgba(120,90,240,.9);transition:transform .42s cubic-bezier(.2,.9,.2,1);z-index:0;}
@@ -277,9 +278,9 @@ Idea: [write your idea here]`
 };
 
 // ---------- state ----------
-const navLang = (navigator.language||"en").toLowerCase();
+const _params=new URLSearchParams(location.search);const _urlLang=_params.get("lang");const navLang = (navigator.language||"en").toLowerCase();
 const state = {
-  uiLang: navLang.startsWith("ar") ? "ar" : "en",
+  uiLang: (_urlLang==="ar"||_urlLang==="en") ? _urlLang : (navLang.startsWith("ar") ? "ar" : "en"),
   view:"builder", stage:"idea", idea:"", domain:"", outLang:"ar",
   questions:[], answers:{}, finalPrompt:"", explanation:"", teachOpen:false,
   readyTab:"ar", loading:false, loadMsg:"", error:"", toast:""
@@ -429,8 +430,7 @@ function copyBtn(){ return `<button class="copy" data-act="copy"><span class="ic
 function navHTML(){
   const idx = state.view==="builder"?0:state.view==="ready"?1:2;
   const cnt = saved.length>0 ? `<span class="count">${saved.length}</span>` : "";
-  return `<span class="navind ${idx===1?"i1":idx===2?"i2":""}"></span>
-    <button class="navbtn ${state.view==="builder"?"on":""}" data-act="view" data-v="builder">${t("nav_builder")}</button>
+  return `<button class="navbtn ${state.view==="builder"?"on":""}" data-act="view" data-v="builder">${t("nav_builder")}</button>
     <button class="navbtn ${state.view==="ready"?"on":""}" data-act="view" data-v="ready">${t("nav_ready")}</button>
     <button class="navbtn ${state.view==="saved"?"on":""}" data-act="view" data-v="saved">${t("nav_saved")} ${cnt}</button>`;
 }
@@ -494,7 +494,7 @@ function builderHTML(){
 
 function readyHTML(){
   let h = `<p class="hint" style="text-align:center;margin-bottom:16px">${t("ready_hint")}</p>`;
-  h += `<div class="tabs"><span class="tabind ${state.readyTab==="en"?"en":""}"></span>
+  h += `<div class="tabs">
     <button class="tab ${state.readyTab==="ar"?"on":""}" data-act="rtab" data-t="ar">العربية</button>
     <button class="tab ${state.readyTab==="en"?"on":""}" data-act="rtab" data-t="en">English</button></div>`;
   h += terminalHTML(`saql-template · ${state.readyTab==="ar"?"arabic":"english"}.txt`, state.readyTab==="ar"?"rtl":"ltr", READY[state.readyTab]);

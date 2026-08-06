@@ -73,7 +73,7 @@ export default async function handler(req, res) {
         //   الأرخص: "claude-haiku-4-5"   |   الأحدث/الأقوى: "claude-sonnet-5"
         model: "claude-sonnet-4-5",
         // ▲▲ ————————————————————————————————————— ▲▲
-        max_tokens: 1200,
+        max_tokens: 2048,
         system: String(system).slice(0, 4000),
         messages: [{ role: "user", content: String(user).slice(0, 6000) }],
       }),
